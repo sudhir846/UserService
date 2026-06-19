@@ -1,0 +1,15 @@
+package org.example.userservice.repositories;
+
+import org.example.userservice.models.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepo extends JpaRepository<User, Long> {
+    @Override
+    Optional<User> findById(Long aLong);
+
+    Optional<User> findByEmail(String email);
+
+    User save(User user);
+}
