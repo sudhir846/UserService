@@ -19,6 +19,7 @@ public class UserController {
 
     public UserController(UserService userService) {
         this.userService = userService;
+
     }
 
     @PostMapping("/signup")
@@ -31,15 +32,15 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public TokenDto login(@RequestBody LoginRequestDto requestDto) throws PasswordMismatchException {
+    public String login(@RequestBody LoginRequestDto requestDto) throws PasswordMismatchException {
 
-        Token token = userService.login(requestDto.getEmail(), requestDto.getPassword());
-
-        return TokenDto.from(token);
+        return userService.login(requestDto.getEmail(), requestDto.getPassword());
     }
 
     @GetMapping("/validate/{tokenValue}")
     public UserDto validateToken(@PathVariable("tokenValue") String tokenValue) throws InvalidTokenException {
+
+        System.out.println("Validating token!");
 
         User user = userService.validateToken(tokenValue);
 
