@@ -13,40 +13,40 @@ import javax.crypto.SecretKey;
 
 @Configuration
 public class ApplicationConfigs {
-    @Bean
-    public BCryptPasswordEncoder getPasswordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+//    @Bean
+//    public BCryptPasswordEncoder getPasswordEncoder() {
+//        return new BCryptPasswordEncoder();
+//    }
 
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-
-        httpSecurity.csrf(csrf -> csrf.disable());
-        httpSecurity.cors(cors -> cors.disable());
-
-        // This will permit only the api whose endpoints
-        // are prefixed with /signup and /login and all others
-        // will be protected by the authentication mechanism.
-
-//        httpSecurity.authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers("/signup").permitAll()
-//                        .requestMatchers("/login").permitAll()
-//                        .anyRequest().authenticated()
+//    @Bean
+//    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
 //
-//                );
+//        httpSecurity.csrf(csrf -> csrf.disable());
+//        httpSecurity.cors(cors -> cors.disable());
+//
+//         ///This will permit only the api whose endpoints
+//         ///are prefixed with /signup and /login and all others
+//         ///will be protected by the authentication mechanism.
+//
+////        httpSecurity.authorizeHttpRequests(authorize -> authorize
+////                        .requestMatchers("/signup").permitAll()
+////                        .requestMatchers("/login").permitAll()
+////                        .anyRequest().authenticated()
+////
+////                );
+//
+//        httpSecurity.authorizeHttpRequests(authorize -> authorize
+//                .anyRequest()
+//                .permitAll());
+//
+//        return httpSecurity.build();
+//    }
 
-        httpSecurity.authorizeHttpRequests(authorize -> authorize
-                .anyRequest()
-                .permitAll());
-
-        return httpSecurity.build();
-    }
-
-    @Bean
-    public SecretKey generateSecretKey() {
-        MacAlgorithm macAlgorithm = Jwts.SIG.HS256;
-        SecretKey secretKey = macAlgorithm.key().build();
-        return secretKey;
-    }
+//    @Bean
+//    public SecretKey generateSecretKey() {
+//        MacAlgorithm macAlgorithm = Jwts.SIG.HS256;
+//        SecretKey secretKey = macAlgorithm.key().build();
+//        return secretKey;
+//    }
 
 }
